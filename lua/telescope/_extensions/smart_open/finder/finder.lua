@@ -18,6 +18,7 @@ return function(history, opts, context)
   local results = {}
   local db_results = {}
   local is_added = {}
+  local total_indexed = 0
 
   local history_result, max_score = history:get_all(opts.cwd_only and opts.cwd)
 
@@ -40,6 +41,7 @@ return function(history, opts, context)
 
       table.insert(db_results, entry_data)
       match_runner.add_entry(entry_data, history_data)
+      total_indexed = total_indexed + 1
     end
   end
 
@@ -49,6 +51,7 @@ return function(history, opts, context)
     if not is_added[fullpath] then
       local entry_data = create_entry_data(fullpath, h, context)
       match_runner.add_entry(entry_data)
+      total_indexed = total_indexed + 1
     end
   end, function()
     match_runner.entries_complete()
