@@ -39,7 +39,10 @@ function M.start(opts)
     match_algorithm = opts.match_algorithm or config.match_algorithm,
     result_limit = vim.F.if_nil(opts.result_limit, config.result_limit),
   }, context)
-  opts.get_status_text = finder.get_status_text
+
+  if not opts.get_status_text then
+    opts.get_status_text = finder.get_status_text
+  end
 
   picker = pickers.new(opts, {
     prompt_title = "Search Files By Name",
