@@ -13,6 +13,10 @@ local function interp(s, tab)
 end
 
 local function open_buffer_indicators(entry, buffer_indicators)
+  if buffer_indicators == false then
+    return nil
+  end
+
   local prefix = "  "
 
   if entry.buf and vim.api.nvim_buf_is_valid(entry.buf) then
@@ -45,6 +49,13 @@ end
 
 local function make_display(opts)
   local results_width = nil
+  local buffer_indicators_opt
+
+  if opts.open_buffer_indicators ~= nil then
+    buffer_indicators_opt = opts.open_buffer_indicators
+  else
+    buffer_indicators_opt = opts.config.open_buffer_indicators
+  end
 
   local filename_opts = {
     cwd = opts.cwd,
@@ -123,10 +134,11 @@ local function make_display(opts)
       table.insert(to_display, { score_display(entry) .. " " })
     end
 
-    table.insert(
-      to_display,
-      open_buffer_indicators(entry, opts.open_buffer_indicators or opts.config.open_buffer_indicators)
-    )
+    local buffer_indicators = open_buffer_indicators(entry, buffer_indicators_opt)
+
+    if buffer_indicators then
+      table.insert(to_display, buffer_indicators)
+    end
 
     if has_devicons and not opts.disable_devicons then
       local icon, hl_group = devicons.get_icon(entry.virtual_name, string.match(entry.path, "%a+$"), { default = true })
