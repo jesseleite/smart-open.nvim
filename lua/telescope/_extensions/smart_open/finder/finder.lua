@@ -66,6 +66,8 @@ return function(history, opts, context)
     __index = function(t, k)
       if k == "results" then
         return results
+      elseif k == "total_indexed" then
+        return total_indexed
       end
       return rawget(t, k)
     end,
