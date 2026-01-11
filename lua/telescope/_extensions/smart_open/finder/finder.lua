@@ -60,7 +60,7 @@ return function(history, opts, context)
   return setmetatable({
     close = function() end,
     get_status_text = function()
-      return tostring(#is_added)
+      return #results .. " / " .. total_indexed
     end,
   }, {
     __index = function(t, k)
